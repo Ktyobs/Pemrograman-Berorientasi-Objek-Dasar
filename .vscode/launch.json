@@ -1,0 +1,203 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "BiodataProgram",
+            "request": "launch",
+            "mainClass": "BiodataProgram",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "DemoDenganExtends",
+            "request": "launch",
+            "mainClass": "DemoDenganExtends",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "AbstraksiBalokDanBola",
+            "request": "launch",
+            "mainClass": "AbstraksiBalokDanBola",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "DemoTanpaExtends",
+            "request": "launch",
+            "mainClass": "DemoTanpaExtends",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "Belajar_Enkapsulasi",
+            "request": "launch",
+            "mainClass": "Belajar_Enkapsulasi",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "Demo2",
+            "request": "launch",
+            "mainClass": "Demo2",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "MainMakhlukHidup",
+            "request": "launch",
+            "mainClass": "MainMakhlukHidup",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "Abstraksi_sederhana",
+            "request": "launch",
+            "mainClass": "Abstraksi_sederhana",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "AbstraksiMobil",
+            "request": "launch",
+            "mainClass": "AbstraksiMobil",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "Demo",
+            "request": "launch",
+            "mainClass": "Demo",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "Mainn",
+            "request": "launch",
+            "mainClass": "Mainn",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "TestMahasiswa",
+            "request": "launch",
+            "mainClass": "TestMahasiswa",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "MainConstructor",
+            "request": "launch",
+            "mainClass": "MainConstructor",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "belajar_input",
+            "request": "launch",
+            "mainClass": "belajar_input",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "belajar_input3",
+            "request": "launch",
+            "mainClass": "belajar_input3",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "belajar_input",
+            "request": "launch",
+            "mainClass": "input.belajar_input",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "MainStudentData",
+            "request": "launch",
+            "mainClass": "MainStudentData",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "MainOverload",
+            "request": "launch",
+            "mainClass": "MainOverload",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "MainPersegi",
+            "request": "launch",
+            "mainClass": "MainPersegi",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "MainTabung",
+            "request": "launch",
+            "mainClass": "MainTabung",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "MainTrapesium",
+            "request": "launch",
+            "mainClass": "MainTrapesium",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "NewClass",
+            "request": "launch",
+            "mainClass": "NewClass",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "NewClass2",
+            "request": "launch",
+            "mainClass": "NewClass2",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "StudentRecordExample",
+            "request": "launch",
+            "mainClass": "StudentRecordExample",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "VolumeTabungOOP",
+            "request": "launch",
+            "mainClass": "VolumeTabungOOP",
+            "projectName": "pbo_cccb8df8"
+        },
+        {
+            "type": "java",
+            "name": "VolumeTabungProsedural",
+            "request": "launch",
+            "mainClass": "VolumeTabungProsedural",
+            "projectName": "pbo_cccb8df8"
+        }
+    ]
+}

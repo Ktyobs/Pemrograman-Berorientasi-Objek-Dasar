@@ -1,0 +1,1001 @@
+<!-- <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Case Diagram - Sistem Informasi Poliklinik</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 1400px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        svg {
+            border: 3px dashed #FF6B6B;
+            background: #FFFEF9;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .actor circle {
+            fill: none;
+            stroke: #2E5C8A;
+            stroke-width: 2;
+        }
+        
+        .actor line {
+            stroke: #2E5C8A;
+            stroke-width: 2;
+        }
+        
+        .actor text {
+            fill: #2E5C8A;
+            font-size: 11px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+        
+        .usecase ellipse {
+            fill: #E8F4F8;
+            stroke: #4A90E2;
+            stroke-width: 1.5;
+        }
+        
+        .usecase text {
+            fill: #333;
+            font-size: 9px;
+            text-anchor: middle;
+            pointer-events: none;
+        }
+        
+        .relation {
+            stroke: #333;
+            stroke-width: 1.2;
+            fill: none;
+        }
+        
+        .include-relation {
+            stroke: #666;
+            stroke-width: 1.2;
+            stroke-dasharray: 4,3;
+            fill: none;
+        }
+        
+        .extend-relation {
+            stroke: #FF6B6B;
+            stroke-width: 1.2;
+            stroke-dasharray: 4,3;
+            fill: none;
+        }
+        
+        .trigger-relation {
+            stroke: #FF6B6B;
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .relation-label {
+            fill: #666;
+            font-size: 8px;
+            font-style: italic;
+        }
+        
+        .title-text {
+            fill: #333;
+            font-size: 16px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+        
+        .arrow {
+            fill: #333;
+        }
+        
+        .arrow-dashed {
+            fill: #666;
+        }
+        
+        .arrow-extend {
+            fill: #FF6B6B;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Use Case Diagram - Sistem Informasi Poliklinik</h2>
+        <svg width="1300" height="900" viewBox="0 0 1300 900">
+            <!-- Define Arrow Markers -->
+            <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" class="arrow" />
+                </marker>
+                <marker id="arrow-dashed" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" class="arrow-dashed" />
+                </marker>
+                <marker id="arrow-extend" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" class="arrow-extend" />
+                </marker>
+            </defs>
+            
+            <!-- System Boundary -->
+            <rect x="180" y="80" width="940" height="760" rx="10" fill="none" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="10,5"/>
+            <text x="650" y="60" class="title-text">Sistem Informasi Poliklinik</text>
+            
+            <!-- LEFT SIDE ACTORS -->
+            <!-- Pasien -->
+            <g class="actor" transform="translate(100, 250)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Pasien</text>
+            </g>
+            
+            <!-- Admin -->
+            <g class="actor" transform="translate(100, 550)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Admin</text>
+                <text x="0" y="53" style="font-size:9px">(Secondary)</text>
+            </g>
+            
+            <!-- RIGHT SIDE ACTORS -->
+            <!-- Dokter -->
+            <g class="actor" transform="translate(1200, 200)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Dokter</text>
+            </g>
+            
+            <!-- Apoteker -->
+            <g class="actor" transform="translate(1200, 420)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Apoteker</text>
+            </g>
+            
+            <!-- Kasir -->
+            <g class="actor" transform="translate(1200, 620)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Kasir</text>
+            </g>
+            
+            <!-- Pemilik Poliklinik -->
+            <g class="actor" transform="translate(1200, 770)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Pemilik</text>
+                <text x="0" y="53">Poliklinik</text>
+                <text x="0" y="64" style="font-size:9px">(Secondary)</text>
+            </g>
+            
+            <!-- LEFT COLUMN USE CASES (Pasien & Admin) -->
+            <!-- UC1: Registrasi Pasien -->
+            <g class="usecase">
+                <ellipse cx="320" cy="140" rx="60" ry="28"/>
+                <text x="320" y="140">Registrasi</text>
+                <text x="320" y="150">Pasien (UC1)</text>
+            </g>
+            
+            <!-- UC2: Isi Data Pasien Baru -->
+            <g class="usecase">
+                <ellipse cx="320" cy="200" rx="60" ry="28"/>
+                <text x="320" y="200">Isi Data</text>
+                <text x="320" y="210">Pasien Baru (UC2)</text>
+            </g>
+            
+            <!-- UC3: Pilih Poli -->
+            <g class="usecase">
+                <ellipse cx="320" cy="260" rx="60" ry="28"/>
+                <text x="320" y="265">Pilih Poli (UC3)</text>
+            </g>
+            
+            <!-- UC4: Sampaikan Keluhan -->
+            <g class="usecase">
+                <ellipse cx="320" cy="320" rx="60" ry="28"/>
+                <text x="320" y="320">Sampaikan</text>
+                <text x="320" y="330">Keluhan (UC4)</text>
+            </g>
+            
+            <!-- UC18: Validasi Registrasi -->
+            <g class="usecase">
+                <ellipse cx="320" cy="460" rx="60" ry="28"/>
+                <text x="320" y="460">Validasi</text>
+                <text x="320" y="470">Registrasi (UC18)</text>
+            </g>
+            
+            <!-- UC16: Kelola Data Pasien -->
+            <g class="usecase">
+                <ellipse cx="320" cy="540" rx="60" ry="28"/>
+                <text x="320" y="540">Kelola Data</text>
+                <text x="320" y="550">Pasien (UC16)</text>
+            </g>
+            
+            <!-- UC17: Kelola Data Dokter -->
+            <g class="usecase">
+                <ellipse cx="320" cy="610" rx="60" ry="28"/>
+                <text x="320" y="610">Kelola Data</text>
+                <text x="320" y="620">Dokter (UC17)</text>
+            </g>
+            
+            <!-- UC23: Kelola Data Poli -->
+            <g class="usecase">
+                <ellipse cx="320" cy="680" rx="60" ry="28"/>
+                <text x="320" y="680">Kelola Data</text>
+                <text x="320" y="690">Poli (UC23)</text>
+            </g>
+            
+            <!-- CENTER-RIGHT COLUMN USE CASES (Dokter) -->
+            <!-- UC5: Periksa Pasien -->
+            <g class="usecase">
+                <ellipse cx="750" cy="140" rx="60" ry="28"/>
+                <text x="750" y="140">Periksa</text>
+                <text x="750" y="150">Pasien (UC5)</text>
+            </g>
+            
+            <!-- UC6: Input Diagnosis -->
+            <g class="usecase">
+                <ellipse cx="750" cy="200" rx="60" ry="28"/>
+                <text x="750" y="200">Input Diagnosis</text>
+                <text x="750" y="210">(UC6)</text>
+            </g>
+            
+            <!-- UC7: Buat Resep -->
+            <g class="usecase">
+                <ellipse cx="750" cy="260" rx="60" ry="28"/>
+                <text x="750" y="265">Buat Resep (UC7)</text>
+            </g>
+            
+            <!-- UC8: Input Tindakan -->
+            <g class="usecase">
+                <ellipse cx="750" cy="320" rx="60" ry="28"/>
+                <text x="750" y="320">Input Tindakan</text>
+                <text x="750" y="330">(UC8)</text>
+            </g>
+            
+            <!-- UC9: Kelola Rekam Medis -->
+            <g class="usecase">
+                <ellipse cx="950" cy="220" rx="60" ry="28"/>
+                <text x="950" y="220">Kelola Rekam</text>
+                <text x="950" y="230">Medis (UC9)</text>
+            </g>
+            
+            <!-- RIGHT COLUMN USE CASES (Apoteker) -->
+            <!-- UC10: Kelola Stok Obat -->
+            <g class="usecase">
+                <ellipse cx="750" cy="390" rx="60" ry="28"/>
+                <text x="750" y="390">Kelola Stok</text>
+                <text x="750" y="400">Obat (UC10)</text>
+            </g>
+            
+            <!-- UC11: Siapkan Obat -->
+            <g class="usecase">
+                <ellipse cx="750" cy="450" rx="60" ry="28"/>
+                <text x="750" y="450">Siapkan</text>
+                <text x="750" y="460">Obat (UC11)</text>
+            </g>
+            
+            <!-- UC12: Serahkan Obat -->
+            <g class="usecase">
+                <ellipse cx="950" cy="420" rx="60" ry="28"/>
+                <text x="950" y="420">Serahkan</text>
+                <text x="950" y="430">Obat (UC12)</text>
+            </g>
+            
+            <!-- UC13: Input Data Obat untuk Penagihan -->
+            <g class="usecase">
+                <ellipse cx="950" cy="490" rx="60" ry="28"/>
+                <text x="950" y="485">Input Data Obat</text>
+                <text x="950" y="495">Penagihan (UC13)</text>
+            </g>
+            
+            <!-- RIGHT COLUMN USE CASES (Kasir) -->
+            <!-- UC14: Proses Pembayaran -->
+            <g class="usecase">
+                <ellipse cx="750" cy="590" rx="60" ry="28"/>
+                <text x="750" y="590">Proses</text>
+                <text x="750" y="600">Pembayaran (UC14)</text>
+            </g>
+            
+            <!-- UC15: Cetak Struk -->
+            <g class="usecase">
+                <ellipse cx="950" cy="590" rx="60" ry="28"/>
+                <text x="950" y="595">Cetak Struk (UC15)</text>
+            </g>
+            
+            <!-- UC16B: Hitung Total Biaya -->
+            <g class="usecase">
+                <ellipse cx="950" cy="650" rx="60" ry="28"/>
+                <text x="950" y="650">Hitung Total</text>
+                <text x="950" y="660">Biaya (UC16B)</text>
+            </g>
+            
+            <!-- RIGHT COLUMN USE CASES (Pemilik) -->
+            <!-- UC19: Lihat Laporan Pasien -->
+            <g class="usecase">
+                <ellipse cx="750" cy="710" rx="60" ry="28"/>
+                <text x="750" y="710">Lihat Laporan</text>
+                <text x="750" y="720">Pasien (UC19)</text>
+            </g>
+            
+            <!-- UC20: Lihat Laporan Jadwal Dokter -->
+            <g class="usecase">
+                <ellipse cx="750" cy="770" rx="60" ry="28"/>
+                <text x="750" y="770">Lihat Laporan</text>
+                <text x="750" y="780">Jadwal Dokter (UC20)</text>
+            </g>
+            
+            <!-- UC21: Lihat Laporan Ketersediaan Obat -->
+            <g class="usecase">
+                <ellipse cx="950" cy="710" rx="60" ry="28"/>
+                <text x="950" y="705">Lihat Laporan</text>
+                <text x="950" y="715">Ketersediaan</text>
+                <text x="950" y="725">Obat (UC21)</text>
+            </g>
+            
+            <!-- UC22: Lihat Laporan Keuangan -->
+            <g class="usecase">
+                <ellipse cx="950" cy="770" rx="60" ry="28"/>
+                <text x="950" y="770">Lihat Laporan</text>
+                <text x="950" y="780">Keuangan (UC22)</text>
+            </g>
+            
+            <!-- UC24: Generate Laporan -->
+            <g class="usecase">
+                <ellipse cx="550" cy="740" rx="60" ry="28"/>
+                <text x="550" y="740">Generate</text>
+                <text x="550" y="750">Laporan (UC24)</text>
+            </g>
+            
+            <!-- ASSOCIATIONS FROM LEFT ACTORS -->
+            <!-- Pasien to Use Cases -->
+            <line x1="120" y1="245" x2="260" y2="140" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="250" x2="260" y2="200" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Admin to Use Cases -->
+            <line x1="120" y1="545" x2="260" y2="460" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="550" x2="260" y2="540" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="555" x2="260" y2="610" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="560" x2="260" y2="680" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="540" x2="260" y2="140" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- ASSOCIATIONS FROM RIGHT ACTORS -->
+            <!-- Dokter to Use Cases -->
+            <line x1="1180" y1="200" x2="810" y2="140" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="205" x2="810" y2="200" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="210" x2="810" y2="260" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="215" x2="810" y2="320" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="210" x2="890" y2="220" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Apoteker to Use Cases -->
+            <line x1="1180" y1="415" x2="810" y2="390" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="420" x2="810" y2="450" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="425" x2="890" y2="420" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Kasir to Use Cases -->
+            <line x1="1180" y1="620" x2="810" y2="590" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Pemilik to Use Cases -->
+            <line x1="1180" y1="765" x2="810" y2="710" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="770" x2="810" y2="770" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="775" x2="1010" y2="710" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1180" y1="780" x2="1010" y2="770" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- INCLUDE RELATIONS -->
+            <!-- UC1 include UC18 -->
+            <line x1="320" y1="168" x2="320" y2="432" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="330" y="300" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC1 include UC3 -->
+            <line x1="320" y1="168" x2="320" y2="232" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="330" y="200" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC1 include UC4 -->
+            <line x1="320" y1="168" x2="320" y2="292" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="330" y="230" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC5 include UC6 -->
+            <line x1="750" y1="168" x2="750" y2="172" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="760" y="182" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC5 include UC8 -->
+            <line x1="750" y1="168" x2="750" y2="292" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="760" y="230" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC6 include UC9 -->
+            <line x1="810" y1="205" x2="890" y2="215" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="835" y="205" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC7 include UC9 -->
+            <line x1="810" y1="250" x2="890" y2="230" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="835" y="235" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC8 include UC9 -->
+            <line x1="810" y1="310" x2="890" y2="235" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="835" y="265" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC11 include UC13 -->
+            <line x1="810" y1="458" x2="890" y2="485" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="835" y="475" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC12 include UC13 -->
+            <line x1="950" y1="448" x2="950" y2="462" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="960" y="455" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC14 include UC16B -->
+            <line x1="810" y1="595" x2="890" y2="645" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="835" y="625" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC14 include UC15 -->
+            <line x1="810" y1="590" x2="890" y2="590" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="835" y="585" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC19 include UC24 -->
+            <line x1="690" y1="715" x2="610" y2="735" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="630" y="720" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC20 include UC24 -->
+            <line x1="690" y1="765" x2="610" y2="745" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="630" y="750" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC21 include UC24 -->
+            <line x1="890" y1="718" x2="610" y2="742" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="730" y="725" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- UC22 include UC24 -->
+            <line x1="890" y1="770" x2="610" y2="748" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="730" y="755" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- EXTEND RELATIONS -->
+            <!-- UC2 extend UC1 -->
+            <line x1="320" y1="172" x2="320" y2="172" class="extend-relation" marker-end="url(#arrow-extend)"/>
+            <path d="M 340 200 Q 420 170 340 140" class="extend-relation" marker-end="url(#arrow-extend)"/>
+            <text x="420" y="165" class="relation-label" fill="#FF6B6B">&lt;&lt;extend&gt;&gt;</text>
+            
+            <!-- UC7 extend UC5 -->
+            <path d="M 770 232 Q 840 190 770 168" class="extend-relation" marker-end="url(#arrow-extend)"/>
+            <text x="840" y="195" class="relation-label" fill="#FF6B6B">&lt;&lt;extend&gt;&gt;</text>
+            
+            <!-- TRIGGER RELATIONS -->
+            <!-- UC7 trigger UC11 -->
+            <path d="M 750 288 Q 680 370 750 422" class="trigger-relation" marker-end="url(#arrow-extend)"/>
+            <text x="660" y="350" class="relation-label" fill="#FF6B6B">trigger</text>
+            
+            <!-- UC8 trigger UC14 -->
+            <path d="M 750 348 Q 680 470 750 562" class="trigger-relation" marker-end="url(#arrow-extend)"/>
+            <text x="660" y="450" class="relation-label" fill="#FF6B6B">trigger</text>
+            
+            <!-- UC13 trigger UC14 -->
+            <path d="M 950 518 Q 850 555 810 585" class="trigger-relation" marker-end="url(#arrow-extend)"/>
+            <text x="860" y="545" class="relation-label" fill="#FF6B6B">trigger</text>
+            
+        </svg>
+    </div>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Case Diagram - Sistem Informasi Poliklinik</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 1400px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        svg {
+            border: 3px dashed #FF6B6B;
+            background: #FFFEF9;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .actor circle {
+            fill: none;
+            stroke-width: 2;
+        }
+        
+        .actor.primary circle {
+            stroke: #4A90E2;
+        }
+        
+        .actor.secondary circle {
+            stroke: #95A5A6;
+        }
+        
+        .actor line {
+            stroke-width: 2;
+        }
+        
+        .actor.primary line {
+            stroke: #4A90E2;
+        }
+        
+        .actor.secondary line {
+            stroke: #95A5A6;
+        }
+        
+        .actor text {
+            font-size: 11px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+        
+        .actor.primary text {
+            fill: #4A90E2;
+        }
+        
+        .actor.secondary text {
+            fill: #95A5A6;
+        }
+        
+        .usecase ellipse {
+            fill: #E8F4F8;
+            stroke: #4A90E2;
+            stroke-width: 1.5;
+        }
+        
+        .usecase text {
+            fill: #333;
+            font-size: 9px;
+            text-anchor: middle;
+            pointer-events: none;
+        }
+        
+        .relation {
+            stroke: #333;
+            stroke-width: 1.2;
+            fill: none;
+        }
+        
+        .include-relation {
+            stroke: #666;
+            stroke-width: 1.2;
+            stroke-dasharray: 4,3;
+            fill: none;
+        }
+        
+        .extend-relation {
+            stroke: #FF6B6B;
+            stroke-width: 1.2;
+            stroke-dasharray: 4,3;
+            fill: none;
+        }
+        
+        .relation-label {
+            fill: #666;
+            font-size: 8px;
+            font-style: italic;
+        }
+        
+        .title-text {
+            fill: #333;
+            font-size: 16px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+        
+        .arrow {
+            fill: #333;
+        }
+        
+        .arrow-dashed {
+            fill: #666;
+        }
+        
+        .arrow-extend {
+            fill: #FF6B6B;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Use Case Diagram - Sistem Informasi Poliklinik</h2>
+        <svg width="1200" height="800" viewBox="0 0 1200 800">
+            <!-- Define Arrow Markers -->
+            <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" class="arrow" />
+                </marker>
+                <marker id="arrow-dashed" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" class="arrow-dashed" />
+                </marker>
+                <marker id="arrow-extend" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" class="arrow-extend" />
+                </marker>
+            </defs>
+            
+            <!-- System Boundary -->
+            <rect x="180" y="80" width="840" height="660" rx="10" fill="none" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="10,5"/>
+            <text x="600" y="60" class="title-text">Sistem Informasi Poliklinik</text>
+            
+            <!-- LEFT SIDE ACTORS (PRIMARY) -->
+            <!-- Pasien -->
+            <g class="actor primary" transform="translate(100, 220)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Pasien</text>
+                <text x="0" y="53" style="font-size:9px">(Primary)</text>
+            </g>
+            
+            <!-- Admin (SECONDARY) -->
+            <g class="actor secondary" transform="translate(100, 520)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Admin</text>
+                <text x="0" y="53" style="font-size:9px">(Secondary)</text>
+            </g>
+            
+            <!-- RIGHT SIDE ACTORS (PRIMARY) -->
+            <!-- Dokter -->
+            <g class="actor primary" transform="translate(1100, 180)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Dokter</text>
+                <text x="0" y="53" style="font-size:9px">(Primary)</text>
+            </g>
+            
+            <!-- Apoteker -->
+            <g class="actor primary" transform="translate(1100, 380)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Apoteker</text>
+                <text x="0" y="53" style="font-size:9px">(Primary)</text>
+            </g>
+            
+            <!-- Kasir -->
+            <g class="actor primary" transform="translate(1100, 540)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Kasir</text>
+                <text x="0" y="53" style="font-size:9px">(Primary)</text>
+            </g>
+            
+            <!-- Pemilik Poliklinik (SECONDARY) -->
+            <g class="actor secondary" transform="translate(1100, 680)">
+                <circle cx="0" cy="-12" r="10"/>
+                <line x1="0" y1="-2" x2="0" y2="15"/>
+                <line x1="0" y1="3" x2="-12" y2="12"/>
+                <line x1="0" y1="3" x2="12" y2="12"/>
+                <line x1="0" y1="15" x2="-10" y2="28"/>
+                <line x1="0" y1="15" x2="10" y2="28"/>
+                <text x="0" y="42">Pemilik</text>
+                <text x="0" y="53">Poliklinik</text>
+                <text x="0" y="64" style="font-size:9px">(Secondary)</text>
+            </g>
+            
+            <!-- LEFT COLUMN USE CASES (Pasien) -->
+            <!-- Registrasi Pasien -->
+            <g class="usecase">
+                <ellipse cx="300" cy="140" rx="60" ry="28"/>
+                <text x="300" y="140">Registrasi</text>
+                <text x="300" y="150">Pasien</text>
+            </g>
+            
+            <!-- Isi Data Pasien Baru -->
+            <g class="usecase">
+                <ellipse cx="300" cy="200" rx="60" ry="28"/>
+                <text x="300" y="200">Isi Data</text>
+                <text x="300" y="210">Pasien Baru</text>
+            </g>
+            
+            <!-- Pilih Poli -->
+            <g class="usecase">
+                <ellipse cx="300" cy="260" rx="60" ry="28"/>
+                <text x="300" y="265">Pilih Poli</text>
+            </g>
+            
+            <!-- Sampaikan Keluhan -->
+            <g class="usecase">
+                <ellipse cx="300" cy="320" rx="60" ry="28"/>
+                <text x="300" y="320">Sampaikan</text>
+                <text x="300" y="330">Keluhan</text>
+            </g>
+            
+            <!-- LEFT COLUMN USE CASES (Admin) -->
+            <!-- Kelola Data Pasien -->
+            <g class="usecase">
+                <ellipse cx="300" cy="480" rx="60" ry="28"/>
+                <text x="300" y="480">Kelola Data</text>
+                <text x="300" y="490">Pasien</text>
+            </g>
+            
+            <!-- Kelola Data Dokter -->
+            <g class="usecase">
+                <ellipse cx="300" cy="550" rx="60" ry="28"/>
+                <text x="300" y="550">Kelola Data</text>
+                <text x="300" y="560">Dokter</text>
+            </g>
+            
+            <!-- Validasi Registrasi -->
+            <g class="usecase">
+                <ellipse cx="300" cy="620" rx="60" ry="28"/>
+                <text x="300" y="620">Validasi</text>
+                <text x="300" y="630">Registrasi</text>
+            </g>
+            
+            <!-- RIGHT COLUMN USE CASES (Dokter) -->
+            <!-- Periksa Pasien -->
+            <g class="usecase">
+                <ellipse cx="750" cy="120" rx="60" ry="28"/>
+                <text x="750" y="120">Periksa</text>
+                <text x="750" y="130">Pasien</text>
+            </g>
+            
+            <!-- Input Diagnosis -->
+            <g class="usecase">
+                <ellipse cx="750" cy="180" rx="60" ry="28"/>
+                <text x="750" y="185">Input Diagnosis</text>
+            </g>
+            
+            <!-- Buat Resep -->
+            <g class="usecase">
+                <ellipse cx="750" cy="240" rx="60" ry="28"/>
+                <text x="750" y="245">Buat Resep</text>
+            </g>
+            
+            <!-- Input Tindakan -->
+            <g class="usecase">
+                <ellipse cx="750" cy="300" rx="60" ry="28"/>
+                <text x="750" y="305">Input Tindakan</text>
+            </g>
+            
+            <!-- Kelola Rekam Medis -->
+            <g class="usecase">
+                <ellipse cx="900" cy="210" rx="60" ry="28"/>
+                <text x="900" y="210">Kelola Rekam</text>
+                <text x="900" y="220">Medis</text>
+            </g>
+            
+            <!-- RIGHT COLUMN USE CASES (Apoteker) -->
+            <!-- Kelola Stok Obat -->
+            <g class="usecase">
+                <ellipse cx="750" cy="360" rx="60" ry="28"/>
+                <text x="750" y="360">Kelola Stok</text>
+                <text x="750" y="370">Obat</text>
+            </g>
+            
+            <!-- Siapkan Obat -->
+            <g class="usecase">
+                <ellipse cx="750" cy="420" rx="60" ry="28"/>
+                <text x="750" y="425">Siapkan Obat</text>
+            </g>
+            
+            <!-- Serahkan Obat -->
+            <g class="usecase">
+                <ellipse cx="900" cy="380" rx="60" ry="28"/>
+                <text x="900" y="385">Serahkan Obat</text>
+            </g>
+            
+            <!-- Input Data Obat untuk Penagihan -->
+            <g class="usecase">
+                <ellipse cx="900" cy="440" rx="60" ry="28"/>
+                <text x="900" y="435">Input Data Obat</text>
+                <text x="900" y="445">Penagihan</text>
+            </g>
+            
+            <!-- RIGHT COLUMN USE CASES (Kasir) -->
+            <!-- Proses Pembayaran -->
+            <g class="usecase">
+                <ellipse cx="750" cy="520" rx="60" ry="28"/>
+                <text x="750" y="520">Proses</text>
+                <text x="750" y="530">Pembayaran</text>
+            </g>
+            
+            <!-- Cetak Struk -->
+            <g class="usecase">
+                <ellipse cx="900" cy="520" rx="60" ry="28"/>
+                <text x="900" y="525">Cetak Struk</text>
+            </g>
+            
+            <!-- RIGHT COLUMN USE CASES (Pemilik) -->
+            <!-- Lihat Laporan Pasien -->
+            <g class="usecase">
+                <ellipse cx="750" cy="620" rx="60" ry="28"/>
+                <text x="750" y="620">Lihat Laporan</text>
+                <text x="750" y="630">Pasien</text>
+            </g>
+            
+            <!-- Lihat Laporan Jadwal Dokter -->
+            <g class="usecase">
+                <ellipse cx="750" cy="680" rx="60" ry="28"/>
+                <text x="750" y="675">Lihat Laporan</text>
+                <text x="750" y="685">Jadwal Dokter</text>
+            </g>
+            
+            <!-- Lihat Laporan Ketersediaan Obat -->
+            <g class="usecase">
+                <ellipse cx="900" cy="620" rx="60" ry="28"/>
+                <text x="900" y="615">Lihat Laporan</text>
+                <text x="900" y="625">Ketersediaan</text>
+                <text x="900" y="635">Obat</text>
+            </g>
+            
+            <!-- Lihat Laporan Keuangan -->
+            <g class="usecase">
+                <ellipse cx="900" cy="680" rx="60" ry="28"/>
+                <text x="900" y="680">Lihat Laporan</text>
+                <text x="900" y="690">Keuangan</text>
+            </g>
+            
+            <!-- ASSOCIATIONS FROM LEFT ACTORS -->
+            <!-- Pasien to Use Cases -->
+            <line x1="120" y1="215" x2="240" y2="140" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="220" x2="240" y2="200" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="225" x2="240" y2="260" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="230" x2="240" y2="320" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Admin to Use Cases -->
+            <line x1="120" y1="515" x2="240" y2="480" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="520" x2="240" y2="550" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="525" x2="240" y2="620" class="relation" marker-end="url(#arrow)"/>
+            <line x1="120" y1="510" x2="240" y2="140" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- ASSOCIATIONS FROM RIGHT ACTORS -->
+            <!-- Dokter to Use Cases -->
+            <line x1="1080" y1="175" x2="810" y2="120" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="180" x2="810" y2="180" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="185" x2="810" y2="240" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="190" x2="810" y2="300" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="185" x2="840" y2="210" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Apoteker to Use Cases -->
+            <line x1="1080" y1="375" x2="810" y2="360" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="380" x2="810" y2="420" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="385" x2="840" y2="380" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="390" x2="840" y2="440" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Kasir to Use Cases -->
+            <line x1="1080" y1="535" x2="810" y2="520" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="540" x2="840" y2="520" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- Pemilik to Use Cases -->
+            <line x1="1080" y1="675" x2="810" y2="620" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="680" x2="810" y2="680" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="685" x2="960" y2="620" class="relation" marker-end="url(#arrow)"/>
+            <line x1="1080" y1="690" x2="960" y2="680" class="relation" marker-end="url(#arrow)"/>
+            
+            <!-- INCLUDE RELATIONS -->
+            <!-- Registrasi include Validasi -->
+            <line x1="300" y1="168" x2="300" y2="592" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="310" y="380" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- Input Diagnosis include Rekam Medis -->
+            <line x1="810" y1="185" x2="840" y2="205" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="820" y="190" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- Buat Resep include Rekam Medis -->
+            <line x1="810" y1="235" x2="840" y2="220" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="820" y="222" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- Input Tindakan include Rekam Medis -->
+            <line x1="810" y1="290" x2="840" y2="230" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="820" y="255" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- Proses Pembayaran include Cetak Struk -->
+            <line x1="810" y1="520" x2="840" y2="520" class="include-relation" marker-end="url(#arrow-dashed)"/>
+            <text x="825" y="515" class="relation-label">&lt;&lt;include&gt;&gt;</text>
+            
+            <!-- EXTEND RELATIONS -->
+            <!-- Isi Data Pasien Baru extend Registrasi -->
+            <path d="M 320 175 Q 400 150 320 165" class="extend-relation" marker-end="url(#arrow-extend)"/>
+            <text x="400" y="160" class="relation-label" fill="#FF6B6B">&lt;&lt;extend&gt;&gt;</text>
+            
+        </svg>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 5px;">
+            <h3 style="margin-top: 0; color: #333;">Keterangan:</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px;">
+                <div>
+                    <strong style="color: #4A90E2;">Primary Actor (Biru):</strong>
+                    <ul style="margin: 5px 0;">
+                        <li>Pasien</li>
+                        <li>Dokter</li>
+                        <li>Apoteker</li>
+                        <li>Kasir</li>
+                    </ul>
+                </div>
+                <div>
+                    <strong style="color: #95A5A6;">Secondary Actor (Abu-abu):</strong>
+                    <ul style="margin: 5px 0;">
+                        <li>Admin</li>
+                        <li>Pemilik Poliklinik</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top: 10px;">
+                <strong>Total:</strong> 6 Aktor, 22 Use Case
+            </div>
+        </div>
+    </div>
+</body>
+</html> -->
